@@ -63,8 +63,12 @@ public class CameraEffect extends TriggerEffect {
     private Vector3d positionData = new Vector3d();
     private Vector3d rotationData = new Vector3d();
 
+    @Override
     public void execute(@Nonnull TriggerContext context) {
         Ref<EntityStore> entityRef = context.getEntityRef();
+        if (entityRef == null || !entityRef.isValid()) {
+            return;
+        }
         Store<EntityStore> store = context.getStore();
 
         PlayerRef playerRef = store.getComponent(entityRef, PlayerRef.getComponentType());
@@ -113,6 +117,9 @@ public class CameraEffect extends TriggerEffect {
                     settings.rotationOffset = rotation;
                 }
 
+                // Keep the player still until Custom=false resets the camera settings.
+                settings.movementMultiplier = new org.joml.Vector3f();
+                settings.skipCharacterPhysics = true;
                 settings.isFirstPerson = false;
                 settings.allowPitchControls = false;
                 settings.sendMouseMotion = false;
