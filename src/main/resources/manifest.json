@@ -1,7 +1,7 @@
 {
     "Group": "Alexandre",
     "Name": "Trigger Volumes Camera",
-    "Version": "1.1.2",
+    "Version": "1.2.0",
     "Description": "Adds Camera effect to Trigger Volumes.",
     "Authors": [
         {
@@ -13,8 +13,10 @@
     "Website": "https://alexandre.gg",
     "DisabledByDefault": false,
     "IncludesAssetPack": true,
-    "Dependencies": {},
+    "Dependencies": {
+        "Hytale:TriggerVolumes": "*"
+    },
     "OptionalDependencies": {},
-    "ServerVersion": ">=0.5.0",
+    "ServerVersion": ">=0.8.0 <0.9.0",
     "Main": "gg.alexandre.camera.TriggerCameraPlugin"
 }
